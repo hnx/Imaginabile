@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imaginabile</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{--line:#d9d9d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.6}
+header{text-align:center;padding:28px 16px;border-bottom:1px solid var(--line)}
+h1,.brand{font-weight:200;font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:.14em}
+main{max-width:860px;margin:0 auto;padding:56px 20px 72px;text-align:center}
+h2{font-weight:200;font-size:clamp(1.2rem,4.4vw,1.7rem);margin-bottom:32px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/10;background:#fff;color:#000;border:1px solid #000;font:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:20px}
+.one{background:#000;color:#fff}
+.slide strong{font-weight:200;font-size:clamp(1.6rem,6vw,3rem)}
+button{cursor:pointer;font:inherit}
+.btn,.slide span{background:transparent;color:inherit;border:1px solid currentColor;text-decoration:none}
+:focus-visible{outline:1px solid #888;outline-offset:3px}
+footer{background:#000;color:#fff;text-align:center;padding:56px 20px}
+.brand{margin-bottom:24px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:16px 0;border-block:1px solid #333;max-width:720px;margin:0 auto}
+nav a,td a{color:#fff;text-decoration:none}
+nav a:hover,td a:hover{text-decoration:underline}
+h3{font-weight:300;font-size:1.1rem;margin:36px 0 24px}
+table{width:100%;max-width:560px;margin:0 auto;border-collapse:collapse;font-size:.85rem}
+caption{margin-bottom:12px;font-size:1rem}
+td{border:1px solid #333;padding:12px;overflow-wrap:anywhere;text-align:left}
+td:last-child{text-align:right}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;background:#000;color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:10px}
+iframe{flex:1;width:100%;border:0;background:#fff}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+.wrap{position:relative;padding:0 34px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#000;font-weight:200;font-size:2rem;padding:12px 6px}
+#prev,#fprev{left:0}
+#next,#fnext{right:0}
+body{font-size:13px}
+header{padding:14px}
+h1{font-size:1.4rem}
+main{max-width:none;padding:28px 0 36px}
+h2{font-size:1.05rem;margin-bottom:18px;padding:0 16px}
+.wrap{padding:0}
+.slide{aspect-ratio:auto;height:clamp(220px,56vw,520px);border-width:1px 0;gap:12px}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide strong{font-size:clamp(1.3rem,4vw,2.2rem)}
+.btn,.slide span{font-size:.75rem;padding:4px 16px}
+.arrow{color:#fff;mix-blend-mode:difference;font-size:1.5rem;padding:12px 14px}
+footer{padding:20px 16px 32px}
+.brand{text-align:left;font-size:1.1rem;margin-bottom:20px}
+nav{gap:6px 20px;padding:10px 0}
+h3{font-size:.95rem;margin:24px 0 14px}
+table{font-size:.75rem}
+caption{font-size:.85rem}
+td{padding:8px}
+th{border:1px solid #333;padding:8px;font-weight:300;font-size:.85rem;text-align:center}
+.second{margin-top:36px}
+.blank{background:#000;color:#fff;border-left:2px solid #fff}
+.slide span.type{border:0;padding:0;min-height:1.6em;font-size:1rem;letter-spacing:.12em}
+.one strong{font-size:clamp(2.2rem,11vw,5rem)}
+.slide span.type{opacity:.55;font-weight:200}
+.type i,.word i{font-style:normal;animation:letter 4s infinite both}
+@keyframes letter{0%{opacity:0}6%,70%{opacity:1}78%,100%{opacity:0}}
+.slide span.word{border:0;padding:0;font-size:inherit}
+.blank:first-child{border-left:0}
+.blank .word i{display:inline-block;animation-name:unease;animation-timing-function:ease-in-out}
+@keyframes unease{0%,42%,60%,100%{opacity:1;transform:none;filter:none}
+46%{transform:translateY(1.5px) rotate(3deg)}
+52%{opacity:.35;filter:blur(1px)}
+55%{opacity:.9;transform:translateX(-1px) skewX(-6deg)}}
+h1 .word,.brand .word{display:inline-block;animation:formal 2.4s cubic-bezier(.2,.6,.2,1) both}
+h1 .word::after,.brand .word::after{content:"";display:block;height:1px;background:currentColor;opacity:.5;animation:rule 2s .6s ease both}
+@keyframes formal{from{opacity:0;letter-spacing:.34em}to{opacity:1;letter-spacing:.14em}}
+@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.legal{max-width:560px;margin:28px auto 0;padding-top:16px;border-top:1px solid #333;font-size:.72rem;font-weight:200;color:#bbb}
+.legal p+p{margin-top:8px}
+.arrow{mix-blend-mode:normal;font-size:0;padding:10px}
+.arrow::before{content:"";display:block;width:24px;height:56px;background:linear-gradient(155deg,#e59a5b,#9c4318 30%,#5a220d 48%,#c4692d 62%,#6e2a0f 80%,#b85a24);clip-path:polygon(100% 0,0 50%,100% 100%,44% 50%)}
+#next::before,#fnext::before{transform:scaleX(-1)}
+.arrow:hover::before{filter:brightness(1.3)}
+h1 a{color:inherit;text-decoration:none}
+.page{display:none;min-height:70vh;padding:48px 20px;text-align:center}
+.page:target{display:block}
+.page p{margin-bottom:24px}
+.page a{color:#000}
+body:has(.page:target) main{display:none}
+body{background:#bdbdbd;color:#000}
+header{border-bottom-color:#999}
+.arrow::before{width:28px;height:60px;clip-path:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2760%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27g%27%20width%3D%274%27%20height%3D%274%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Cpath%20d%3D%27M4%200H0V4%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%27.6%27/%3E%3C/pattern%3E%3C/defs%3E%3Cpath%20d%3D%27M27%201L1%2030L27%2059L13%2030Z%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27white%27%20stroke-width%3D%271%27/%3E%3C/svg%3E") no-repeat}
+.count{position:absolute;right:12px;bottom:8px;color:#fff;font-size:.7rem;font-weight:200;letter-spacing:.08em;pointer-events:none}
+.page p.about{max-width:560px;margin:0 auto 24px;font-size:.95rem}
+.page .ext{text-decoration:underline;text-underline-offset:3px}
+.roles{margin-bottom:28px}
+.roles th,.roles td{border-color:#000}
+.roles td.admin{color:#9e0000;font-weight:400}
+.page{scroll-margin-top:100vh}
+.page{position:relative}
+.page a.back{position:absolute;top:36px;left:14px;font-size:1.6rem;font-weight:200;text-decoration:none;padding:4px 10px}
+.roles td.admin{text-align:center;vertical-align:middle;font-size:1.3rem}
+.roles .active{color:#05601b;font-weight:400;margin-top:4px}
+h1 .word,.brand .word{animation:none}
+h1 .word i,.brand .word i{display:inline-block;animation:rise 6s cubic-bezier(.2,.6,.2,1) infinite both}
+h1 .word::after,.brand .word::after{animation:rule 6s ease infinite both}
+@keyframes rise{0%{opacity:0;transform:translateY(.45em)}18%,86%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes rule{0%,12%{transform:scaleX(0);opacity:.5}40%,86%{transform:scaleX(1);opacity:.5}96%,100%{transform:scaleX(1);opacity:0}}
+.creep{animation:haunt 9s ease-in-out infinite}
+.creep b{font-weight:inherit;white-space:nowrap}
+.creep i{display:inline-block;font-style:normal;animation-name:twitch;animation-iteration-count:infinite;transform-origin:50% 100%}
+@keyframes twitch{0%,38%,58%,100%{transform:none;opacity:1}
+41%{transform:translateY(-3px) rotate(-8deg) scaleY(1.25)}
+43%{transform:translateX(3px) skewX(14deg)}
+46%{transform:none;opacity:.15}
+52%{transform:translateY(6px) scaleY(1.45) rotate(3deg);opacity:.8}}
+@keyframes haunt{0%,100%{text-shadow:0 0 6px rgba(160,0,0,.4);transform:scale(1);letter-spacing:0}
+45%{text-shadow:0 0 18px #900,0 10px 14px #600;transform:scale(1.05);letter-spacing:.04em}
+62%{text-shadow:-7px 0 1px rgba(200,0,0,.75),7px 2px 2px rgba(255,255,255,.25)}
+66%{text-shadow:5px -1px 0 rgba(200,0,0,.8),-4px 8px 6px #500;transform:scale(.98) skewX(-4deg)}
+72%{text-shadow:0 14px 10px #700;transform:scale(1.02)}}
+.pane{flex:0 0 100%;scroll-snap-align:start}
+.roles td{width:50%}
+.three{table-layout:fixed}
+.roles.three td,.roles.three th{width:33.33%;text-align:center;padding:12px 4px}
+.roles.three td.admin{font-size:.95rem}
+.roles td.mid{width:100%;text-align:center}
+.roles td.admin{white-space:nowrap;font-size:1.15rem}
+</style>
+<style id="refine">
+:root{--ink:#07070d;--panel:#0f0f19;--text:#eeedf6;--mute:#9d9bb3;--line:#ffffff17;--iris:#8f7bff;--aqua:#5ee6e0;--rose:#ff6f91;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+html{background:var(--ink)}
+body{background:radial-gradient(70vw 50vh at 10% 0,#8f7bff24,transparent 70%),radial-gradient(60vw 50vh at 100% 45%,#5ee6e017,transparent 70%),var(--ink);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--iris);color:#fff}
+header{position:sticky;top:0;z-index:5;padding:14px;border-bottom:1px solid var(--line);background:#07070db8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--iris),var(--aqua),transparent)}
+main{padding:32px 0 48px}
+h2{font-weight:300;letter-spacing:.04em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+.track{border-radius:22px;gap:14px}
+.slide{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);isolation:isolate}
+.one{background:radial-gradient(circle at var(--x,50%) var(--y,110%),#8f7bff38,transparent 55%),#09090f}
+.one::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:conic-gradient(from var(--a),transparent 55%,var(--iris),var(--aqua),transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 7s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes orbit{to{--a:360deg}}
+.blank{border-left:1px solid var(--line);background:linear-gradient(160deg,#181829,#0b0b13)}
+.blank:first-child{border-left:1px solid var(--line)}
+.btn,.slide span:not(.type):not(.word){border-radius:99px;border-color:#ffffff40;background:#ffffff0d;transition:background .3s,border-color .3s}
+.slide:hover .btn,.slide:hover span:not(.type):not(.word){background:#ffffff1f;border-color:var(--aqua)}
+.arrow,.arrow:hover{width:42px;height:42px;padding:0;border-radius:50%;border:1px solid #ffffff2e;background:#0b0b14a6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;z-index:2;transition:border-color .3s,box-shadow .3s,scale .3s var(--ease)}
+.arrow::before,#next::before,#fnext::before,.arrow:hover::before{width:9px;height:9px;background:none;filter:none;border:solid var(--text);border-width:0 0 1.5px 1.5px;transform:translateX(2px) rotate(45deg)}
+#next::before,#fnext::before{transform:translateX(-2px) rotate(225deg)}
+.arrow:hover{border-color:var(--iris);box-shadow:0 0 24px #8f7bff66;scale:1.08}
+#prev,#fprev{left:24px}#next,#fnext{right:24px}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.page{padding:44px 16px}
+.page a,.page a.back{color:var(--text)}
+.page a.ext{color:var(--aqua);text-underline-offset:4px}
+.page:target{animation:enter .5s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.page p.about{color:var(--mute);line-height:1.8}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#ffffff08}
+caption{color:var(--mute)}
+th,td,.roles th,.roles td{border:0;border-bottom:1px solid var(--line);padding:12px}
+th{background:#8f7bff14}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .3s}tbody tr:hover{background:#ffffff0a}
+.roles td.admin{color:var(--rose)}
+.roles .active{color:#63e6a4}
+footer{background:linear-gradient(#0c0c15,#050509);border-top:1px solid var(--line);padding:32px 18px 40px}
+.brand{text-align:center}
+nav{border-color:var(--line)}
+nav a,td a{color:var(--text);transition:color .25s}
+nav a:hover,td a:hover{color:var(--aqua);text-decoration:none}
+.legal{border-color:var(--line);color:var(--mute)}
+dialog,.bar{background:var(--ink);color:var(--text)}
+.bar button{border-radius:99px;padding:5px 16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* grid system */
+body{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),radial-gradient(70vw 50vh at 10% 0,#8f7bff24,transparent 70%);background-size:32px 32px,32px 32px,100% 100%}
+main{max-width:1100px;margin:0 auto;padding:24px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+main h2,main h2.second{margin:12px 0 2px;padding:0;text-align:center}
+main .wrap{width:100%;padding:0}
+main .slide{height:clamp(300px,58vw,540px)}
+main .track{gap:0;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:0}
+nav a{display:grid;place-items:center;min-height:52px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;transition:border-color .3s,background .3s,color .3s}
+nav a:last-child{grid-column:1/-1}
+nav a:hover{border-color:var(--aqua);background:#5ee6e014}
+@media(min-width:720px){
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav a:last-child{grid-column:auto}
+}
+.rwrap{max-width:600px;padding:0 0 28px}.rwrap .track{gap:0;align-items:flex-start}.rwrap .count{bottom:2px;color:var(--mute)}
+a.slide{text-decoration:none;color:var(--text);cursor:pointer}
+/* selection lock: only account links can be selected */
+*,*::before,*::after{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+a.ext[href^="https://"],td a[href^="https://"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default;cursor:pointer}
+a:not([href^="https://"]),img{-webkit-user-drag:none}
+</style>
+</head>
+<body>
+<header><h1><a href="#" aria-label="Imaginabile home"><span role="img" aria-label="Imaginabile" class="word"><b style="font-weight:inherit;white-space:nowrap"><i aria-hidden="true" style="animation-delay:0.00s;animation-duration:6s">I</i><i aria-hidden="true" style="animation-delay:0.12s;animation-duration:6s">m</i><i aria-hidden="true" style="animation-delay:0.24s;animation-duration:6s">a</i><i aria-hidden="true" style="animation-delay:0.36s;animation-duration:6s">g</i><i aria-hidden="true" style="animation-delay:0.48s;animation-duration:6s">i</i><i aria-hidden="true" style="animation-delay:0.60s;animation-duration:6s">n</i><i aria-hidden="true" style="animation-delay:0.72s;animation-duration:6s">a</i><i aria-hidden="true" style="animation-delay:0.84s;animation-duration:6s">b</i><i aria-hidden="true" style="animation-delay:0.96s;animation-duration:6s">i</i><i aria-hidden="true" style="animation-delay:1.08s;animation-duration:6s">l</i><i aria-hidden="true" style="animation-delay:1.20s;animation-duration:6s">e</i></b></span></a></h1></header>
+
+<main>
+  <h2>Find Creations Through Studio Identities</h2>
+  <div class="wrap">
+  <div class="track" id="track">
+    <button class="slide one" id="open" aria-label="Open Disturbs You full screen">
+      <strong class="creep"><b><i style="animation-delay:-0.0s;animation-duration:3.6s">D</i><i style="animation-delay:-2.9s;animation-duration:5.5s">i</i><i style="animation-delay:-1.1s;animation-duration:4.0s">s</i><i style="animation-delay:-4.0s;animation-duration:5.9s">t</i><i style="animation-delay:-2.2s;animation-duration:4.5s">u</i><i style="animation-delay:-0.4s;animation-duration:6.3s">r</i><i style="animation-delay:-3.3s;animation-duration:4.9s">b</i><i style="animation-delay:-1.5s;animation-duration:6.7s">s</i></b> <b><i style="animation-delay:-4.4s;animation-duration:5.3s">Y</i><i style="animation-delay:-2.6s;animation-duration:3.9s">o</i><i style="animation-delay:-0.8s;animation-duration:5.7s">u</i></b></strong><span class="type" id="type"><i aria-hidden="true" style="animation-delay:0.00s">C</i><i aria-hidden="true" style="animation-delay:0.16s">h</i><i aria-hidden="true" style="animation-delay:0.32s">e</i><i aria-hidden="true" style="animation-delay:0.48s">c</i><i aria-hidden="true" style="animation-delay:0.64s">k</i><i aria-hidden="true" style="animation-delay:0.80s">&nbsp;</i><i aria-hidden="true" style="animation-delay:0.96s">O</i><i aria-hidden="true" style="animation-delay:1.12s">u</i><i aria-hidden="true" style="animation-delay:1.28s">t</i><i aria-hidden="true" style="animation-delay:1.44s">!</i></span>
+    </button>
+  </div>
+    <button class="arrow" id="prev" aria-label="Previous">&lt;</button>
+    <button class="arrow" id="next" aria-label="Next">&gt;</button>
+  </div>
+  <h2 class="second">Explore Our Franchises</h2>
+  <div class="wrap">
+    <div class="track" id="franchises">
+    <a class="slide blank" href="#Unsettling-Experiences" aria-label="Open Unsettling Experiences"><strong><span role="img" aria-label="Unsettling Experiences" class="word"><b style="font-weight:inherit;white-space:nowrap"><i aria-hidden="true" style="animation-delay:-0.0s;animation-duration:5.0s">U</i><i aria-hidden="true" style="animation-delay:-3.7s;animation-duration:7.3s">n</i><i aria-hidden="true" style="animation-delay:-2.1s;animation-duration:6.0s">s</i><i aria-hidden="true" style="animation-delay:-0.5s;animation-duration:8.3s">e</i><i aria-hidden="true" style="animation-delay:-4.2s;animation-duration:7.0s">t</i><i aria-hidden="true" style="animation-delay:-2.6s;animation-duration:5.7s">t</i><i aria-hidden="true" style="animation-delay:-1.0s;animation-duration:8.0s">l</i><i aria-hidden="true" style="animation-delay:-4.7s;animation-duration:6.7s">i</i><i aria-hidden="true" style="animation-delay:-3.1s;animation-duration:5.3s">n</i><i aria-hidden="true" style="animation-delay:-1.5s;animation-duration:7.7s">g</i></b> <b style="font-weight:inherit;white-space:nowrap"><i aria-hidden="true" style="animation-delay:-5.2s;animation-duration:6.3s">E</i><i aria-hidden="true" style="animation-delay:-3.6s;animation-duration:5.0s">x</i><i aria-hidden="true" style="animation-delay:-2.0s;animation-duration:7.3s">p</i><i aria-hidden="true" style="animation-delay:-0.4s;animation-duration:6.0s">e</i><i aria-hidden="true" style="animation-delay:-4.1s;animation-duration:8.3s">r</i><i aria-hidden="true" style="animation-delay:-2.5s;animation-duration:7.0s">i</i><i aria-hidden="true" style="animation-delay:-0.9s;animation-duration:5.7s">e</i><i aria-hidden="true" style="animation-delay:-4.6s;animation-duration:8.0s">n</i><i aria-hidden="true" style="animation-delay:-3.0s;animation-duration:6.7s">c</i><i aria-hidden="true" style="animation-delay:-1.4s;animation-duration:5.3s">e</i><i aria-hidden="true" style="animation-delay:-5.1s;animation-duration:7.7s">s</i></b></span></strong></a>
+    <a class="slide blank" href="#Franchise-2" aria-label="Open Franchise 2"></a>
+    <a class="slide blank" href="#Franchise-3" aria-label="Open Franchise 3"></a>
+    </div>
+    <button class="arrow" id="fprev" aria-label="Previous franchise">&lt;</button>
+    <button class="arrow" id="fnext" aria-label="Next franchise">&gt;</button>
+  </div>
+</main>
+
+<section class="page" id="About"><a class="back" href="#" aria-label="Go back">←</a><h2>About</h2>
+<p class="about">Imaginabile Studio is responsible for the production of various forms of entertainment and creative media, primarily encompassing Animation, Literature &amp; Narratives, Illustrations, and other forms of artistic expression.</p>
+<p>Wholly Owned By <a class="ext" href="https://hnx.github.io/Boolnis" target="_blank" rel="noopener">Boolnis</a></p>
+<div class="wrap rwrap"><div class="track">
+<div class="pane"><table class="roles">
+<tr><th colspan="2">Active Core Members &amp; Their Roles</th></tr>
+<tr><td class="mid" colspan="2"><a href="#ActiveMembers">Active Members</a></td></tr>
+</table></div>
+<div class="pane"><table class="roles">
+<tr><th colspan="2">Inactive Core Members &amp; Their Roles</th></tr>
+<tr><td class="mid" colspan="2"><a href="#InactiveMembers">Inactive Members</a></td></tr>
+</table></div>
+</div></div></section>
+<section class="page" id="InactiveMembers"><a class="back" href="#About" aria-label="Go back">←</a>
+<div style="max-width:600px;margin:48px auto 0"><table class="roles three">
+<tr><th colspan="3">Inactive Core Members &amp; Their Roles</th></tr>
+<tr><th>Entity</th><th>Role</th><th>Documents</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td></tr>
+</table></div></section>
+<section class="page" id="ActiveMembers"><a class="back" href="#About" aria-label="Go back">←</a>
+<div style="max-width:600px;margin:48px auto 0"><table class="roles three">
+<tr><th colspan="3">Active Core Members &amp; Their Roles</th></tr>
+<tr><th>Entity</th><th>Role</th><th>Documents</th></tr>
+<tr><td><a class="ext" href="https://hnx.github.io/ZuskyTo" target="_blank" rel="noopener">ZuskyTo</a></td><td class="admin">Administrator</td><td></td></tr>
+</table></div></section>
+<section class="page" id="Updates"><a class="back" href="#" aria-label="Go back">←</a><h2>Updates</h2><p>Content coming soon.</p></section>
+<section class="page" id="Account"><a class="back" href="#" aria-label="Go back">←</a><h2>Account</h2><p>Content coming soon.</p></section>
+<section class="page" id="Privacy-&amp;-Policy"><a class="back" href="#" aria-label="Go back">←</a><h2>Privacy &amp; Policy</h2><p>Content coming soon.</p></section>
+<section class="page" id="Product-Catalogue"><a class="back" href="#" aria-label="Go back">←</a><h2>Product Catalogue</h2><p>Content coming soon.</p></section>
+<section class="page" id="Unsettling-Experiences"><a class="back" href="#" aria-label="Go back">←</a><h2>Unsettling Experiences</h2><p>Content coming soon.</p></section>
+<section class="page" id="Franchise-2"><a class="back" href="#" aria-label="Go back">←</a><h2>Franchise 2</h2><p>Content coming soon.</p></section>
+<section class="page" id="Franchise-3"><a class="back" href="#" aria-label="Go back">←</a><h2>Franchise 3</h2><p>Content coming soon.</p></section>
+<footer>
+  <p class="brand"><span role="img" aria-label="Imaginabile" class="word"><b style="font-weight:inherit;white-space:nowrap"><i aria-hidden="true" style="animation-delay:0.00s;animation-duration:6s">I</i><i aria-hidden="true" style="animation-delay:0.12s;animation-duration:6s">m</i><i aria-hidden="true" style="animation-delay:0.24s;animation-duration:6s">a</i><i aria-hidden="true" style="animation-delay:0.36s;animation-duration:6s">g</i><i aria-hidden="true" style="animation-delay:0.48s;animation-duration:6s">i</i><i aria-hidden="true" style="animation-delay:0.60s;animation-duration:6s">n</i><i aria-hidden="true" style="animation-delay:0.72s;animation-duration:6s">a</i><i aria-hidden="true" style="animation-delay:0.84s;animation-duration:6s">b</i><i aria-hidden="true" style="animation-delay:0.96s;animation-duration:6s">i</i><i aria-hidden="true" style="animation-delay:1.08s;animation-duration:6s">l</i><i aria-hidden="true" style="animation-delay:1.20s;animation-duration:6s">e</i></b></span></p>
+  <nav>
+    <a href="#About">About</a><a href="#Updates">Updates</a><a href="#Account">Account</a>
+    <a href="#Privacy-&amp;-Policy">Privacy &amp; Policy</a><a href="#Product-Catalogue">Product Catalogue</a>
+  </nav>
+  <h3>Connect</h3>
+  <table>
+    <tr><th colspan="2">Digital Media Identifiers</th></tr>
+    <tr><td>x.com</td><td><a href="https://x.com/imaginabile" target="_blank" rel="noopener">x.com/imaginabile</a></td></tr>
+    <tr><td>youtube.com</td><td><a href="https://youtube.com/@imaginabile" target="_blank" rel="noopener">youtube.com/@imaginabile</a></td></tr>
+    <tr><th colspan="2">Contact Us</th></tr>
+    <tr><td>Business Inquiries</td><td></td></tr>
+  </table>
+  <div class="legal">
+    <p>© 2026–2027 Imaginabile. All rights reserved.</p>
+    <p>All content on this site, including names, text, artwork, designs and creative works, is protected by copyright and other applicable laws. No part may be copied, reproduced, distributed or adapted without prior written permission from Imaginabile.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Disturbs You">
+  <div class="bar">
+    <button class="btn" id="close">Close</button>
+    <a class="btn" id="tab" target="_blank" rel="noopener">Open in new tab</a>
+  </div>
+  <iframe id="frame" title="Disturbs You" allow="fullscreen; autoplay"></iframe>
+</dialog>
+
+<script>
+const SITE = "https://hnx.github.io/DisturbsYou/";
+const $ = id => document.getElementById(id);
+const track = $("track");
+function move(dir){
+  const step = track.clientWidth;
+  const last = track.children.length - 1;
+  let i = Math.round(track.scrollLeft / step) + dir;
+  if (i < 0) i = last;
+  if (i > last) i = 0;
+  track.scrollTo({left: i * step});
+}
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("tab").href = SITE;
+$("open").onclick = () => { $("frame").src = SITE; $("viewer").showModal(); };
+$("close").onclick = () => $("viewer").close();
+$("viewer").onclose = () => $("frame").removeAttribute("src");
+const f = $("franchises");
+function slideF(dir){
+  const w = f.clientWidth, n = f.children.length;
+  const i = (Math.round(f.scrollLeft / w) + dir + n) % n;
+  f.scrollTo({left: i * w});
+}
+$("fprev").onclick = () => slideF(-1);
+$("fnext").onclick = () => slideF(1);
+document.querySelectorAll(".wrap").forEach(w => {
+  const tr = w.querySelector(".track"), c = document.createElement("span");
+  c.className = "count";
+  w.appendChild(c);
+  const show = () => {
+    const i = tr.clientWidth ? Math.round(tr.scrollLeft / tr.clientWidth) : 0;
+    c.textContent = (i + 1) + " of " + tr.children.length;
+  };
+  tr.addEventListener("scroll", show);
+  show();
+});
+</script>
+<script>
+document.getElementById('open')?.addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--y',e.clientY-r.top+'px')});
+</script>
+</body>
+</html>
